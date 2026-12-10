@@ -1,11 +1,20 @@
 
 const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
 const weatherRoutes = require('./routes/weatherRoutes');
 const rateLimiter = require('./middleware/rateLimiter');
 
 const app = express();
 
 app.set('trust proxy', 1);
+
+app.use(helmet());
+
+app.use(cors({
+  origin: '*', // Ganti dengan domain yang diizinkan jika perlu
+  methods: ['GET'],
+}));
 
 app.use(express.json());
 
