@@ -1,3 +1,5 @@
+// File: src/config/redis.js
+// Fungsi: Mengelola koneksi ke Redis lokal maupun Cloud Redis (TLS)
 
 const { createClient } = require('redis');
 const config = require('./config');
@@ -6,13 +8,8 @@ const client = createClient({
   url: config.REDIS_URL
 });
 
-client.on('error', (err) => {
-  console.error('[REDIS ERROR]', err.message);
-});
-
-client.on('connect', () => {
-  console.log('[REDIS] Terhubung ke Redis Server');
-});
+client.on('error', (err) => console.error('[REDIS ERROR]', err.message));
+client.on('connect', () => console.log('[REDIS] Terhubung ke Redis Server'));
 
 (async () => {
   try {
