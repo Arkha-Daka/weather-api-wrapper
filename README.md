@@ -35,3 +35,12 @@ Penyedia layanan API Wrapper cuaca berbasis Node.js dan Express.js yang terinteg
    ```bash
    git clone [https://github.com/USERNAME_KAMU/weather-api-wrapper.git](https://github.com/USERNAME_KAMU/weather-api-wrapper.git)
    cd weather-api-wrapper
+
+## Live Deployment
+
+- **Base URL:** `https://weather-api-wrapper-xxxx.onrender.com`
+- **Health Check:** `https://weather-api-wrapper-xxxx.onrender.com/health`
+- **Sample Weather Endpoint:** `https://weather-api-wrapper-xxxx.onrender.com/weather/Jakarta`
+```[cite: 3]
+
+Kamu bisa mengganti `[https://weather-api-wrapper-xxxx.onrender.com](https://weather-api-wrapper-xxxx.onrender.com)` dengan URL deployment milikmu sendiri (misalnya URL Render atau URL Vercel `[https://weather-api-wrapper-green.vercel.app](https://weather-api-wrapper-green.vercel.app)`)[cite: 3].
