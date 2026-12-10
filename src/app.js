@@ -1,7 +1,7 @@
-
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
+const redisClient = require('./config/redis');
 const weatherRoutes = require('./routes/weatherRoutes');
 const rateLimiter = require('./middleware/rateLimiter');
 
@@ -30,6 +30,12 @@ app.get('/', (req, res) => {
 
 app.get('/health', async (req, res) => {
   try {
+    if (typeof redisClient.ensureConnected === 'function') {
+      await redisClient.ensureConnected();
+    } else if (!redisClient.isOpen) {
+      await redisClient.connect();
+    }
+
     // Uji koneksi aktif ke Redis Server
     const redisPing = await redisClient.ping();
     const isRedisHealthy = redisPing === 'PONG';
@@ -67,5 +73,22 @@ app.get('/health', async (req, res) => {
 });
 
 app.use('/weather', weatherRoutes);
+
+// Handler 404 jika endpoint tidak ditemukan
+app.use((req, res) => {
+  res.status(404).json({
+    error: true,
+    message: 'Endpoint tidak ditemukan'
+  });
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('[ERROR LOG]', new Date().toISOString(), '-', err.message);
+  res.status(err.status || 500).json({
+    error: true,
+    message: 'Terjadi kesalahan internal pada server'
+  });
+});
 
 module.exports = app;
